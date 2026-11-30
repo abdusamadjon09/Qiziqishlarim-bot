@@ -1,8 +1,7 @@
 services:
-  - type: web
+  - type: worker
     name: qiziqishlarim-bot
     runtime: python
-    plan: free
     buildCommand: pip install -r requirements.txt
     startCommand: python bot.py
     envVars:
@@ -10,7 +9,5 @@ services:
         sync: false
       - key: ADMIN_IDS
         sync: false
-      - key: DB_PATH
-        value: qiziqishlarim.db
       - key: DATABASE_URL
         sync: false
